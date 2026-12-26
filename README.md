@@ -1,6 +1,6 @@
 # Late Delivery Analysis
 
-Which online orders will arrive late, and what does a late order do to the customer's review? This project answers both with PostgreSQL and Python, using 99,441 real orders from the Brazilian marketplace Olist (2016 to 2018).
+Which online orders will arrive late, and what does a late order do to the customer's review? This project answers both with PostgreSQL, Python and Power BI, using 99,441 real orders from the Brazilian marketplace Olist (2016 to 2018).
 
 ## Main findings
 
@@ -29,6 +29,14 @@ Each month from March to August 2018 is predicted by a model trained on earlier 
 
 **The simpler model won.** Late rates moved between 1.2% and 19.0% from month to month, and gradient boosting followed past patterns that did not last.
 
+## Power BI report
+
+`Late Delivery Report.pbix` has two pages. The first shows where and when orders are late, with filters for year, state and category. The second checks the model month by month.
+
+![Deliveries page of the Power BI report](reports/dashboard_deliveries.jpg)
+
+![Model check page of the Power BI report](reports/dashboard_model.jpg)
+
 ## What the business could do
 
 - **Watch the riskiest 10% of orders.** This finds about a quarter of late deliveries. On average 17% of the flagged orders are late, so it suits a cheap action such as a status message, not a refund.
@@ -54,6 +62,8 @@ Each month from March to August 2018 is predicted by a model trained on earlier 
 | `sql/05_features.sql` | Model inputs, built with window functions and no future information |
 | `src/train.py` | Month-by-month test |
 | `src/charts.py` | Charts on this page |
+| `src/dashboard_data.py` | Table behind the Power BI report, one row per order without IDs |
+| `Late Delivery Report.pbix` | Power BI report, opens in Power BI Desktop |
 | `tests/` | Unit tests, and a check that rebuilds the seller and region history for 400 orders in pandas |
 
 ## Run it
@@ -68,10 +78,11 @@ psql -U postgres -d olist -c "\copy (SELECT * FROM olist.features ORDER BY purch
 psql -U postgres -d olist -f sql/04_questions.sql
 python src/train.py
 python src/charts.py
+python src/dashboard_data.py
 python -m unittest discover -s tests
 python tests/check_features.py
 ```
 
 ## Data
 
-[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licensed CC BY-NC-SA 4.0. The data is not included in this repository.
+[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licensed CC BY-NC-SA 4.0. The raw files are not included in this repository. The Power BI report contains a table derived from them, without order, customer or seller IDs, and is shared under the same licence.
