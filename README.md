@@ -86,3 +86,7 @@ python tests/check_features.py
 ## Data
 
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licensed CC BY-NC-SA 4.0. The raw files are not included in this repository. The Power BI report contains a table derived from them, without order, customer or seller IDs, and is shared under the same licence.
+
+## License
+
+The code is under the [MIT License](LICENSE). The data, and the Power BI report made from it, stay under CC BY-NC-SA 4.0.
